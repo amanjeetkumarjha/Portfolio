@@ -1,181 +1,148 @@
-import { useState } from 'react';
-import './App.css';
 
-const skills = [
-  { title: 'Programming', items: ['Python', 'C++', 'JavaScript'] },
-  { title: 'Data & Analytics', items: ['Data Analysis', 'Pandas', 'NumPy', 'SQL'] },
-  { title: 'AI & Machine Learning', items: ['Machine Learning', 'Data Science', 'AI Fundamentals'] },
-  { title: 'Web Development', items: ['HTML', 'CSS', 'React', 'Vite'] },
-  { title: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Jupyter Notebook'] },
-];
-
-const socials = [
-  { label: 'GitHub', href: 'https://github.com/amanjeetkumarjha', icon: 'github' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/amanjeet-jha-a994b2301', icon: 'linkedin' },
-  { label: 'Instagram', href: 'https://www.instagram.com/amanjeetjhaa/', icon: 'instagram' },
-  { label: 'Facebook', href: 'https://www.facebook.com/share/1A9ewTQAAJ/', icon: 'facebook' },
-  { label: 'WhatsApp', href: 'https://wa.me/918235710365', icon: 'whatsapp' },
-  { label: 'Email', href: 'mailto:amanjeetjha34@gmail.com', icon: 'email' },
-];
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import './App.css'
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const closeMenu = () => setMenuOpen(false);
+  const [started, setStarted] = useState(false)
 
   return (
-    <div className="site-shell">
-      <header className="site-header">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="Amanjeet home">
-          <span className="brand-mark">A</span>
-          <span>AMANJEET<span className="brand-dot">.</span></span>
-        </a>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <span /><span /><span />
-        </button>
-        <nav className={menuOpen ? 'main-nav nav-open' : 'main-nav'} aria-label="Main navigation">
-          <a href="#home" onClick={closeMenu}>Home</a>
-          <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#skills" onClick={closeMenu}>Skills</a>
-          <a className="nav-contact" href="#contact" onClick={closeMenu}>Contact <span>↗</span></a>
-        </nav>
-      </header>
+    <main className="cinematic-app">
+      <AnimatePresence mode="wait">
+        {!started ? (
+          <motion.section
+            className="intro-screen"
+            key="intro"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, scale: 1.05 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="red-glow" />
 
-      <main>
-        <section className="hero section-wrap" id="home">
-          <div className="hero-copy">
-            <p className="eyebrow"><span className="status-dot" /> OPEN TO LEARNING & OPPORTUNITIES</p>
-            <h1>Hi, I'm <span>Amanjeet</span><br />Kumar Jha.</h1>
-            <h2>Data Analyst <span className="role-divider">|</span> AI/ML Enthusiast</h2>
-            <p className="hero-description">
-              I’m a B.Tech student building my skills in Python, data analytics and
-              machine learning. I enjoy turning raw information into useful insights
-              and learning how technology solves real problems.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#contact">Let’s connect <span>↗</span></a>
-              <a className="button button-ghost" href="#about">More about me <span>↓</span></a>
-            </div>
-            <div className="hero-socials" aria-label="Social links">
-              {socials.map((social) => (
-                <a key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={social.label} title={social.label}>
-                  {social.icon === 'email' ? (
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" /></svg>
-                  ) : (
-                    <img src={`https://cdn.simpleicons.org/${social.icon}`} alt="" />
-                  )}
+            <motion.p
+              className="intro-label"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+            >
+              WELCOME TO MY WORLD
+            </motion.p>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.8 }}
+            >
+              AMANJEET
+              <span> KUMAR JHA</span>
+            </motion.h1>
+
+            <motion.p
+              className="intro-role"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.5 }}
+            >
+              DATA ANALYST · AI/ML ENTHUSIAST
+            </motion.p>
+
+            <motion.button
+              className="enter-button"
+              onClick={() => setStarted(true)}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.95 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 2 }}
+            >
+              ENTER MY WORLD <span>→</span>
+            </motion.button>
+
+            <p className="intro-footer">SCROLL LESS. EXPLORE MORE.</p>
+          </motion.section>
+        ) : (
+          <motion.section
+            className="home-screen"
+            key="home"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <nav className="top-nav">
+              <div className="nav-logo">AJ<span>.</span></div>
+              <div className="nav-links">
+                <a href="#home">HOME</a>
+                <a href="#about">ABOUT</a>
+                <a href="#skills">SKILLS</a>
+                <a href="#contact">CONTACT</a>
+              </div>
+            </nav>
+
+            <section className="hero-section" id="home">
+              <div className="hero-content">
+                <p className="hero-label">HELLO, I'M</p>
+                <h2>AMANJEET<br /><span>KUMAR JHA</span></h2>
+                <h3>DATA ANALYST | AI/ML ENTHUSIAST</h3>
+                <p className="hero-description">
+                  A B.Tech student exploring technology, programming,
+                  data analytics and artificial intelligence.
+                </p>
+                <a className="contact-button" href="#contact">
+                  LET'S CONNECT →
                 </a>
-              ))}
-            </div>
-          </div>
+              </div>
 
-          <div className="hero-visual profile-visual" aria-label="Amanjeet Kumar Jha portrait">
-            <div className="profile-photo-frame">
-              <img src="/profile.jpg" alt="Amanjeet Kumar Jha" className="profile-photo" />
-              <div className="profile-photo-label"><span className="status-dot" /> DATA ANALYST • AI/ML ENTHUSIAST</div>
-            </div>
-            <div className="floating-chip chip-python"><span>Py</span> Python</div>
-            <div className="floating-chip chip-ai"><span>✳</span> AI / ML</div>
-          </div>
-          <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE</a>
-        </section>
+              <div className="hero-image">
+                <img src="/profile.jpg" alt="Amanjeet Kumar Jha" />
+              </div>
+            </section>
 
-        <section className="content-section section-wrap" id="about">
-          <div className="section-kicker">01 / ABOUT ME</div>
-          <div className="section-grid">
-            <h2 className="section-title">Learning today.<br /><span>Building for tomorrow.</span></h2>
-            <div className="about-copy">
+            <section className="content-section" id="about">
+              <p className="section-label">01 / ABOUT ME</p>
+              <h2>Curious Mind. <span>Creative Thinking.</span></h2>
               <p>
-                I’m Amanjeet Kumar Jha, a B.Tech student interested in data analytics,
-                data science and artificial intelligence. I’m currently strengthening
-                my foundations in Python, programming and analytical thinking.
+                I am a B.Tech student building my skills in Python,
+                data analytics, AI and machine learning. I believe
+                in learning by building practical projects.
               </p>
-              <p>
-                My focus is on learning by doing: understanding concepts, practicing
-                with tools and building projects that solve practical problems. I’m
-                looking for opportunities to learn from real-world work and grow as an analyst.
-              </p>
-              <a className="text-link" href="mailto:amanjeetjha34@gmail.com">Get in touch <span>↗</span></a>
-            </div>
-          </div>
-          <div className="principles">
-            <div><span>01</span><strong>Curiosity</strong><p>Ask better questions and keep learning.</p></div>
-            <div><span>02</span><strong>Consistency</strong><p>Build strong fundamentals through practice.</p></div>
-            <div><span>03</span><strong>Problem solving</strong><p>Use technology to make work more useful.</p></div>
-          </div>
-        </section>
+            </section>
 
-        <section className="content-section skills-section section-wrap" id="skills">
-          <div className="section-kicker">02 / SKILLS & TOOLKIT</div>
-          <div className="skills-heading">
-            <h2 className="section-title">Tools I’m learning<br /><span>and working with.</span></h2>
-            <p className="section-intro">A growing toolkit focused on analytics, programming and modern web technologies.</p>
-          </div>
-          <div className="skills-grid">
-            {skills.map((group, index) => (
-              <article className="skill-card" key={group.title}>
-                <div className="skill-card-number">0{index + 1}</div>
-                <h3>{group.title}</h3>
-                <div className="skill-tags">
-                  {group.items.map((item) => <span key={item}>{item}</span>)}
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="skills-note">This list reflects my current learning and practice; I’m continuously improving it.</p>
-        </section>
+            <section className="content-section" id="skills">
+              <p className="section-label">02 / MY SKILLS</p>
+              <h2>Things I'm <span>Learning.</span></h2>
+              <div className="skill-list">
+                <span>Python</span>
+                <span>Data Analytics</span>
+                <span>Machine Learning</span>
+                <span>Artificial Intelligence</span>
+                <span>HTML & CSS</span>
+                <span>JavaScript</span>
+                <span>React</span>
+                <span>Git & GitHub</span>
+              </div>
+            </section>
 
-        <section className="contact-section section-wrap" id="contact">
-          <div className="section-kicker">03 / CONTACT</div>
-          <div className="contact-panel">
-            <div>
-              <p className="eyebrow">HAVE A PROJECT OR OPPORTUNITY?</p>
-              <h2>Let’s make<br /><span>something useful.</span></h2>
-              <p className="contact-description">I’m open to connecting with people, discussing ideas and exploring learning or entry-level opportunities in data and technology.</p>
-            </div>
-            <div className="contact-links">
-              <a className="email-link" href="mailto:amanjeetjha34@gmail.com">amanjeetjha34@gmail.com <span>↗</span></a>
-              {socials.map((social) => (
-                <a key={social.label} href={social.href} target={social.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">
-                  <span>{social.label}</span>
-                  <span className="contact-social-icon">
-                    {social.icon === 'email' ? (
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" /></svg>
-                    ) : (
-                      <img src={`https://cdn.simpleicons.org/${social.icon}`} alt="" />
-                    )}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
+            <section className="content-section" id="contact">
+              <p className="section-label">03 / CONTACT</p>
+              <h2>Let's Build <span>Something.</span></h2>
+              <div className="contact-links">
+                <a href="mailto:amanjeetjha34@gmail.com">EMAIL</a>
+                <a href="https://github.com/amanjeetkumarjha" target="_blank" rel="noreferrer">GITHUB</a>
+                <a href="https://www.linkedin.com/in/amanjeet-jha-a994b2301" target="_blank" rel="noreferrer">LINKEDIN</a>
+                <a href="https://www.instagram.com/amanjeetjhaa/" target="_blank" rel="noreferrer">INSTAGRAM</a>
+                <a href="https://wa.me/918235710365" target="_blank" rel="noreferrer">WHATSAPP</a>
+              </div>
+            </section>
 
-      <footer className="site-footer section-wrap">
-        <a className="brand footer-brand" href="#home"><span className="brand-mark">A</span><span>AMANJEET<span className="brand-dot">.</span></span></a>
-        <p>Designed & built by Amanjeet Kumar Jha</p>
-        <div className="footer-socials" aria-label="Connect with me">
-          {socials.map((social) => (
-            <a key={social.label} href={social.href} target={social.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer" aria-label={social.label} title={social.label}>
-              {social.icon === 'email' ? (
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" /></svg>
-              ) : (
-                <img src={`https://cdn.simpleicons.org/${social.icon}`} alt="" />
-              )}
-            </a>
-          ))}
-        </div>
-        <a href="#home" className="back-top">BACK TO TOP ↑</a>
-      </footer>
-    </div>
-  );
+            <footer className="site-footer">
+              © 2026 AMANJEET KUMAR JHA · BUILT WITH PASSION
+            </footer>
+          </motion.section>
+        )}
+      </AnimatePresence>
+    </main>
+  )
 }
 
-export default App;
+export default App
