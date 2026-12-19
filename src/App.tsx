@@ -150,8 +150,16 @@ function App() {
             <div className="contact-links">
               <a className="email-link" href="mailto:amanjeetjha34@gmail.com">amanjeetjha34@gmail.com <span>↗</span></a>
               {socials.map((social) => (
-                <a key={social.label} href={social.href} target="_blank" rel="noreferrer">
-                  <span>{social.label}</span><span>↗</span>
+                <a key={social.label} href={social.href} target={social.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">
+                  <span className="contact-social-name">
+                    {social.icon === 'email' ? (
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" /></svg>
+                    ) : (
+                      <img src={`https://cdn.simpleicons.org/${social.icon}`} alt="" />
+                    )}
+                    {social.label}
+                  </span>
+                  <span className="contact-social-arrow">↗</span>
                 </a>
               ))}
             </div>
