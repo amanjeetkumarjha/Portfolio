@@ -75,21 +75,13 @@ function App() {
             </div>
           </div>
 
-          <div className="hero-visual" aria-label="Decorative data analytics illustration">
-            <div className="visual-glow" />
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="data-card">
-              <div className="card-topline"><span>DATA / INSIGHTS</span><span className="live-indicator">● LIVE</span></div>
-              <div className="chart-heading">Turning data into<br /><strong>better decisions.</strong></div>
-              <div className="chart-bars" aria-hidden="true">
-                <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
-              </div>
-              <div className="chart-bottom"><span>LEARN</span><span>ANALYZE</span><span>BUILD</span></div>
+          <div className="hero-visual profile-visual" aria-label="Amanjeet Kumar Jha portrait">
+            <div className="profile-photo-frame">
+              <img src="/profile.jpg" alt="Amanjeet Kumar Jha" className="profile-photo" />
+              <div className="profile-photo-label"><span className="status-dot" /> DATA ANALYST • AI/ML ENTHUSIAST</div>
             </div>
             <div className="floating-chip chip-python"><span>Py</span> Python</div>
             <div className="floating-chip chip-ai"><span>✳</span> AI / ML</div>
-            <div className="visual-caption">CURIOUS MIND. DATA-DRIVEN THINKING.</div>
           </div>
           <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE</a>
         </section>
