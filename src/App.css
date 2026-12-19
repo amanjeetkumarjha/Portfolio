@@ -48,7 +48,9 @@ button { font: inherit; }
 .button-primary { background: var(--cyan); color: #07131b; }
 .button-ghost { border: 1px solid var(--line); color: #344054; }
 .hero-socials { display: flex; gap: 10px; margin-top: 35px; }
-.hero-socials a { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: #667085; font: 600 12px 'DM Mono', monospace; transition: .2s; }
+.hero-socials a { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; transition: .2s; }
+.hero-socials a img { width: 17px; height: 17px; }
+.hero-socials a svg, .footer-socials a svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .hero-socials a:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-3px); }
 .hero-visual { min-height: 420px; display: grid; place-items: center; position: relative; }
 .visual-glow { position: absolute; width: 330px; height: 330px; border-radius: 50%; background: rgba(79,70,229,.10); filter: blur(75px); }
@@ -106,6 +108,10 @@ button { font: inherit; }
 .site-footer p { color: #667085; font-size: 11px; }
 .back-top { color: #667085; font-size: 9px; }
 .back-top:hover { color: var(--cyan); }
+.footer-socials { display: flex; align-items: center; gap: 10px; }
+.footer-socials a { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: #475467; transition: .2s; }
+.footer-socials a img { width: 16px; height: 16px; }
+.footer-socials a:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); }
 
 @media (max-width: 760px) {
   .section-wrap, .site-header { width: min(100% - 40px, 560px); }
@@ -139,7 +145,9 @@ button { font: inherit; }
   .contact-panel { padding: 28px 22px; gap: 25px; }
   .contact-panel h2 { font-size: 39px; }
   .site-footer { padding: 22px 0; flex-wrap: wrap; }
-  .site-footer p { order: 3; width: 100%; margin: 0; }
+  .site-footer p { order: 4; width: 100%; margin: 0; }
+  .footer-socials { order: 2; margin-left: auto; }
+  .back-top { order: 3; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
