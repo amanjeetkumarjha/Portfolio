@@ -10,10 +10,11 @@ const skills = [
 ];
 
 const socials = [
-  { label: 'GitHub', href: 'https://github.com/amanjeetkumarjha', mark: 'GH' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/amanjeet-jha-a994b2301', mark: 'in' },
-  { label: 'Instagram', href: 'https://www.instagram.com/lemon_jha_/', mark: '◎' },
-  { label: 'Email', href: 'mailto:amanjeetjha34@gmail.com', mark: '✉' },
+  { label: 'GitHub', href: 'https://github.com/amanjeetkumarjha', icon: 'github' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/amanjeet-jha-a994b2301', icon: 'linkedin' },
+  { label: 'Instagram', href: 'https://www.instagram.com/lemon_jha_/', icon: 'instagram' },
+  { label: 'Facebook', href: 'https://www.facebook.com/share/1A9ewTQAAJ/', icon: 'facebook' },
+  { label: 'Email', href: 'mailto:amanjeetjha34@gmail.com', icon: 'email' },
 ];
 
 function App() {
@@ -63,7 +64,11 @@ function App() {
             <div className="hero-socials" aria-label="Social links">
               {socials.map((social) => (
                 <a key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={social.label} title={social.label}>
-                  {social.mark}
+                  {social.icon === 'email' ? (
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" /></svg>
+                  ) : (
+                    <img src={`https://cdn.simpleicons.org/${social.icon}`} alt="" />
+                  )}
                 </a>
               ))}
             </div>
@@ -156,6 +161,17 @@ function App() {
       <footer className="site-footer section-wrap">
         <a className="brand footer-brand" href="#home"><span className="brand-mark">A</span><span>AMANJEET<span className="brand-dot">.</span></span></a>
         <p>Designed & built by Amanjeet Kumar Jha</p>
+        <div className="footer-socials" aria-label="Connect with me">
+          {socials.map((social) => (
+            <a key={social.label} href={social.href} target={social.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer" aria-label={social.label} title={social.label}>
+              {social.icon === 'email' ? (
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" /></svg>
+              ) : (
+                <img src={`https://cdn.simpleicons.org/${social.icon}`} alt="" />
+              )}
+            </a>
+          ))}
+        </div>
         <a href="#home" className="back-top">BACK TO TOP ↑</a>
       </footer>
     </div>
