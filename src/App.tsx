@@ -14,6 +14,7 @@ const socials = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/amanjeet-jha-a994b2301', icon: 'linkedin' },
   { label: 'Instagram', href: 'https://www.instagram.com/lemon_jha_/', icon: 'instagram' },
   { label: 'Facebook', href: 'https://www.facebook.com/share/1A9ewTQAAJ/', icon: 'facebook' },
+  { label: 'WhatsApp', href: 'https://wa.me/918235710365', icon: 'whatsapp' },
   { label: 'Email', href: 'mailto:amanjeetjha34@gmail.com', icon: 'email' },
 ];
 
